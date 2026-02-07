@@ -8,10 +8,6 @@ function getSnapshot(): Theme {
   return (localStorage.getItem(STORAGE_KEY) as Theme) || 'dark'
 }
 
-function getServerSnapshot(): Theme {
-  return 'dark'
-}
-
 function subscribe(callback: () => void) {
   window.addEventListener('storage', callback)
   return () => window.removeEventListener('storage', callback)
@@ -22,7 +18,7 @@ function applyTheme(theme: Theme) {
 }
 
 export function useTheme() {
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  const theme = useSyncExternalStore(subscribe, getSnapshot)
 
   const toggleTheme = useCallback(() => {
     const next = getSnapshot() === 'dark' ? 'light' : 'dark'
