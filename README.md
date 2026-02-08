@@ -35,6 +35,8 @@ src/
 ├── layouts/         # Layout components (header, footer, default-layout...)
 ├── pages/           # Page-level components (one per route)
 ├── hooks/           # Custom React hooks
+├── types/           # Shared TypeScript interfaces and types
+├── data/            # Mock data and data constants
 ├── utils/           # Utility functions
 │   └── index.ts     # cn() and shared helpers
 ├── app.tsx          # Root component, routing setup

@@ -23,8 +23,8 @@ export function TickerBar({
 
   return (
     <div className="flex items-center gap-6 px-6 py-3">
-      <div className="flex items-center gap-6">
-        <div className="min-w-23">
+      <div className="flex items-center h-13 gap-6">
+        <div className="min-w-24">
           <span className="text-sm text-muted-foreground">{symbol}</span>
           <p className="text-2xl font-bold">{price}</p>
         </div>

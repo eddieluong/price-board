@@ -33,8 +33,8 @@ export function Header() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-card">
-      <nav className="flex items-center justify-between p-4">
+    <header className="sticky top-0 z-50 border-b border-border bg-card shadow-sm">
+      <nav className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-8">
           <NavLink to="/" className="flex items-center gap-2">
             <BarChart3 className="size-5 text-primary" />

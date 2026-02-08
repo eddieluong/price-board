@@ -54,6 +54,7 @@
 }
 
 :root {
+  --header-h: 138px;
   --radius: 0.625rem;
   --background: #edf0f5;
   --foreground: #0a0a0a;
@@ -73,7 +74,7 @@
   --warning-foreground: #ffffff;
   --info: #2563eb;
   --info-foreground: #ffffff;
-  --muted: #f8fafc;
+  --muted: #f1f5f9;
   --muted-foreground: #64748b;
   --accent: #f1f5f9;
   --accent-foreground: #0f172a;
@@ -115,7 +116,7 @@
   --warning-foreground: #ffffff;
   --info: #3b82f6;
   --info-foreground: #ffffff;
-  --muted: #1a1b2e;
+  --muted: #1f2031;
   --muted-foreground: #6b7280;
   --accent: #1f2931;
   --accent-foreground: #f8fafc;
@@ -146,5 +147,20 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1 {
+    @apply text-2xl font-medium;
+  }
+  h2 {
+    @apply text-xl font-medium;
+  }
+  h3 {
+    @apply text-lg font-medium;
+  }
+  h4 {
+    @apply text-base font-medium;
+  }
+  .tv-lightweight-charts a[href*='tradingview'] {
+    display: none !important;
   }
 }
