@@ -20,7 +20,7 @@ const footerSections = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 px-6 py-8 md:grid-cols-4">
+      <div className="mx-auto grid grid-cols-2 gap-8 px-6 py-8 md:grid-cols-4">
         {footerSections.map((section) => (
           <div key={section.title}>
             <h4 className="text-base font-medium">{section.title}</h4>
@@ -40,7 +40,7 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="mx-auto max-w-5xl border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">
+      <div className="mx-auto border-t border-border px-6 py-6 text-center text-sm text-muted-foreground">
         &copy; 2026 Test.
       </div>
     </footer>
