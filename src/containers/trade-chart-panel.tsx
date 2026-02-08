@@ -39,7 +39,7 @@ export function TradeChartPanel() {
         </Suspense>
       </div>
 
-      <div className="grid h-96 grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <OrderBook
           asks={ORDER_BOOK_ASKS}
           bids={ORDER_BOOK_BIDS}

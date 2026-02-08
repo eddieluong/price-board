@@ -45,7 +45,7 @@ export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
   const maxTotal = Math.max(...allTotals)
 
   return (
-    <Card className="h-full gap-0 overflow-hidden p-0">
+    <Card className="h-full gap-0 p-0">
       <CardHeader className="gap-0 border-b border-muted">
         <CardTitle>Order Book</CardTitle>
       </CardHeader>
@@ -56,7 +56,7 @@ export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
         <span className="w-1/3 text-right">Total</span>
       </div>
 
-      <CardContent className="flex flex-1 flex-col overflow-y-auto p-0">
+      <CardContent className="flex flex-1 flex-col p-0">
         <div className="flex flex-col">
           {[...asks].reverse().map((entry, i) => (
             <OrderRow key={i} entry={entry} type="ask" maxTotal={maxTotal} />
