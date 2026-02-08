@@ -55,13 +55,13 @@ function MarketRow({
             )}
           />
           <div>
-            <p className="text-sm font-bold">{pair.pair}</p>
+            <p className="text-sm">{pair.pair}</p>
             <p className="text-xs text-muted-foreground">{pair.symbol}</p>
           </div>
         </div>
       </TableCell>
 
-      <TableCell className="border-b border-b-muted px-1 py-3 text-right text-base font-medium">
+      <TableCell className="border-b border-b-muted px-1 py-3 text-right text-base">
         {formatCurrency(pair.price)}
       </TableCell>
 
