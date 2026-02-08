@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 
-import { OrderBook, PriceChart, RecentTrades, StatCard } from '@/components'
+import { OrderBook, RecentTrades, Spinner, StatCard } from '@/components'
 import {
   CANDLESTICK_DATA,
   CURRENT_PRICE,
@@ -9,9 +9,12 @@ import {
   ORDER_BOOK_BIDS,
   RECENT_TRADES,
 } from '@/data'
+import type { Timeframe } from '@/types'
+
+const PriceChart = lazy(() => import('@/components/price-chart'))
 
 export function TradeChartPanel() {
-  const [timeframe, setTimeframe] = useState('1H')
+  const [timeframe, setTimeframe] = useState<Timeframe>('1D')
 
   return (
     <div className="flex flex-col gap-4">
@@ -26,11 +29,15 @@ export function TradeChartPanel() {
         ))}
       </div>
 
-      <PriceChart
-        data={CANDLESTICK_DATA}
-        timeframe={timeframe}
-        onTimeframeChange={setTimeframe}
-      />
+      <div className="min-h-112">
+        <Suspense fallback={<Spinner className="min-h-112" />}>
+          <PriceChart
+            data={CANDLESTICK_DATA}
+            timeframe={timeframe}
+            onTimeframeChange={setTimeframe}
+          />
+        </Suspense>
+      </div>
 
       <div className="grid h-96 grid-cols-1 gap-4 lg:grid-cols-2">
         <OrderBook

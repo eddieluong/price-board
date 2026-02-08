@@ -16,6 +16,8 @@ export interface MarketStat {
   change?: number
 }
 
+export type Timeframe = '1H' | '4H' | '1D' | '1W' | '1M' | '3M' | '1Y'
+
 export interface CandlestickData {
   time: string
   open: number
