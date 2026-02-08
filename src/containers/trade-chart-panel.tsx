@@ -1,9 +1,6 @@
 import { useState } from 'react'
 
-import { OrderBook } from '@/components/order-book'
-import { PriceChart } from '@/components/price-chart'
-import { RecentTrades } from '@/components/recent-trades'
-import { StatCard } from '@/components/stat-card'
+import { OrderBook, PriceChart, RecentTrades, StatCard } from '@/components'
 import {
   CANDLESTICK_DATA,
   CURRENT_PRICE,
@@ -11,7 +8,7 @@ import {
   ORDER_BOOK_ASKS,
   ORDER_BOOK_BIDS,
   RECENT_TRADES,
-} from '@/data/mock-trade'
+} from '@/data'
 
 export function TradeChartPanel() {
   const [timeframe, setTimeframe] = useState('1H')

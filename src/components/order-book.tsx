@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { OrderBookEntry } from '@/types/trade'
+import type { OrderBookEntry } from '@/types'
 import { cn, formatCurrency } from '@/utils'
 
 interface OrderBookProps {

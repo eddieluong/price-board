@@ -9,7 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import type { MarketPair } from '@/types/trade'
+import type { MarketPair } from '@/types'
 import { cn, formatCurrency, formatVolume } from '@/utils'
 
 interface MarketListProps {

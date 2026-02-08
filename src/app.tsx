@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
-import { DefaultLayout } from '@/layouts/default-layout'
+import { DefaultLayout } from '@/layouts'
 import { EarnPage } from '@/pages/earn'
 import { MarketsPage } from '@/pages/markets'
 import { PortfolioPage } from '@/pages/portfolio'

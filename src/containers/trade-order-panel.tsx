@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-import { OrderForm } from '@/components/order-form'
-import type { MarketPair } from '@/types/trade'
+import { OrderForm } from '@/components'
+import type { MarketPair } from '@/types'
 
 interface TradeOrderPanelProps {
   activePair: MarketPair

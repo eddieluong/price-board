@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import type { RecentTrade } from '@/types/trade'
+import type { RecentTrade } from '@/types'
 import { cn } from '@/utils'
 
 interface RecentTradesProps {

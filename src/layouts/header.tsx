@@ -1,9 +1,9 @@
 import { BarChart3, LogIn, Moon, Sun, Wallet } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
-import { TickerBar } from '@/components/ticker-bar'
+import { TickerBar } from '@/components'
 import { Button } from '@/components/ui/button'
-import { useTheme } from '@/hooks/use-theme'
+import { useTheme } from '@/hooks'
 import { cn } from '@/utils'
 
 const navLinks = [

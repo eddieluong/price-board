@@ -1,9 +1,11 @@
 import { useState } from 'react'
 
-import { TradeChartPanel } from '@/containers/trade-chart-panel'
-import { TradeMarketsPanel } from '@/containers/trade-markets-panel'
-import { TradeOrderPanel } from '@/containers/trade-order-panel'
-import { MARKET_PAIRS } from '@/data/mock-trade'
+import {
+  TradeChartPanel,
+  TradeMarketsPanel,
+  TradeOrderPanel,
+} from '@/containers'
+import { MARKET_PAIRS } from '@/data'
 
 export function TradePage() {
   const [selectedPairId, setSelectedPairId] = useState('btc-usd')

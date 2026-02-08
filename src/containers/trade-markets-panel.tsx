@@ -1,6 +1,6 @@
-import { MarketList } from '@/components/market-list'
-import { MARKET_PAIRS } from '@/data/mock-trade'
-import { useFavoritePairs } from '@/hooks/use-favorite-pairs'
+import { MarketList } from '@/components'
+import { MARKET_PAIRS } from '@/data'
+import { useFavoritePairs } from '@/hooks'
 
 const DEFAULT_FAVORITE_IDS = MARKET_PAIRS.filter((p) => p.isFavorite).map(
   (p) => p.id,

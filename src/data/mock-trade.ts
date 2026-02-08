@@ -4,7 +4,7 @@ import type {
   MarketStat,
   OrderBookEntry,
   RecentTrade,
-} from '@/types/trade'
+} from '@/types'
 
 export const MARKET_PAIRS: MarketPair[] = [
   {

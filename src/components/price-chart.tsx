@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import type { CandlestickData } from '@/types/trade'
+import type { CandlestickData } from '@/types'
 import { cn } from '@/utils'
 
 interface PriceChartProps {
