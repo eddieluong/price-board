@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react'
+import { useMemo } from 'react'
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { OrderBookEntry } from '@/types'
@@ -10,11 +10,7 @@ interface OrderBookProps {
   currentPrice: number
 }
 
-export const OrderBook = memo(function OrderBook({
-  asks,
-  bids,
-  currentPrice,
-}: OrderBookProps) {
+export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
   const maxTotal = useMemo(() => {
     const allTotals = [...asks, ...bids].map((e) => e.total)
     return allTotals.length > 0 ? Math.max(...allTotals) : 1
@@ -99,4 +95,4 @@ export const OrderBook = memo(function OrderBook({
       </CardContent>
     </Card>
   )
-})
+}

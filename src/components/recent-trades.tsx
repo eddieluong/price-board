@@ -1,5 +1,3 @@
-import { memo } from 'react'
-
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { RecentTrade } from '@/types'
 import { cn } from '@/utils'
@@ -8,9 +6,7 @@ interface RecentTradesProps {
   trades: RecentTrade[]
 }
 
-export const RecentTrades = memo(function RecentTrades({
-  trades,
-}: RecentTradesProps) {
+export function RecentTrades({ trades }: RecentTradesProps) {
   return (
     <Card className="flex max-h-160 flex-col gap-0 p-0">
       <CardHeader className="gap-0 border-b border-muted">
@@ -47,4 +43,4 @@ export const RecentTrades = memo(function RecentTrades({
       </CardContent>
     </Card>
   )
-})
+}
