@@ -19,22 +19,22 @@ interface MarketListProps {
   onToggleFavorite: (id: string) => void
 }
 
-function MarketRow({
+const MarketRow = function MarketRow({
   pair,
   isActive,
-  onSelect,
+  onSelectPair,
   onToggleFavorite,
 }: {
   pair: MarketPair
   isActive: boolean
-  onSelect: () => void
-  onToggleFavorite: () => void
+  onSelectPair: (id: string) => void
+  onToggleFavorite: (id: string) => void
 }) {
   const isPositive = pair.change24h >= 0
 
   return (
     <TableRow
-      onClick={onSelect}
+      onClick={() => onSelectPair(pair.id)}
       className={cn(
         'cursor-pointer border-none hover:bg-muted',
         isActive && 'bg-muted hover:bg-muted',
@@ -45,7 +45,7 @@ function MarketRow({
           <Star
             onClick={(e) => {
               e.stopPropagation()
-              onToggleFavorite()
+              onToggleFavorite(pair.id)
             }}
             className={cn(
               'size-3.5 cursor-pointer',
@@ -88,7 +88,7 @@ function MarketRow({
   )
 }
 
-export function MarketList({
+export const MarketList = function MarketList({
   pairs,
   activePairId,
   onSelectPair,
@@ -121,8 +121,8 @@ export function MarketList({
                 key={pair.id}
                 pair={pair}
                 isActive={pair.id === activePairId}
-                onSelect={() => onSelectPair(pair.id)}
-                onToggleFavorite={() => onToggleFavorite(pair.id)}
+                onSelectPair={onSelectPair}
+                onToggleFavorite={onToggleFavorite}
               />
             ))}
           </TableBody>

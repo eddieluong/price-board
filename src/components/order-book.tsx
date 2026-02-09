@@ -1,6 +1,8 @@
+import { memo, useMemo } from 'react'
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import type { OrderBookEntry } from '@/types'
-import { cn, formatCurrency } from '@/utils'
+import { formatCurrency } from '@/utils'
 
 interface OrderBookProps {
   asks: OrderBookEntry[]
@@ -8,44 +10,20 @@ interface OrderBookProps {
   currentPrice: number
 }
 
-function OrderRow({
-  entry,
-  type,
-  maxTotal,
-}: {
-  entry: OrderBookEntry
-  type: 'ask' | 'bid'
-  maxTotal: number
-}) {
-  const fillPercent = (entry.total / maxTotal) * 100
-  const colorClass = type === 'ask' ? 'text-danger' : 'text-success'
-  const bgClass = type === 'ask' ? 'bg-danger/10' : 'bg-success/10'
+export const OrderBook = memo(function OrderBook({
+  asks,
+  bids,
+  currentPrice,
+}: OrderBookProps) {
+  const maxTotal = useMemo(() => {
+    const allTotals = [...asks, ...bids].map((e) => e.total)
+    return allTotals.length > 0 ? Math.max(...allTotals) : 1
+  }, [asks, bids])
+
+  const reversedAsks = useMemo(() => [...asks].reverse(), [asks])
 
   return (
-    <div className="relative flex items-center px-4 py-0.5 text-xs">
-      <div
-        className={cn('absolute inset-y-0 right-0', bgClass)}
-        style={{ width: `${fillPercent}%` }}
-      />
-      <span className={cn('z-10 w-1/3 tabular-nums', colorClass)}>
-        {entry.price.toLocaleString('en-US', { minimumFractionDigits: 2 })}
-      </span>
-      <span className="z-10 w-1/3 text-right tabular-nums">
-        {entry.amount.toFixed(6)}
-      </span>
-      <span className="z-10 w-1/3 text-right tabular-nums text-muted-foreground">
-        {entry.total.toFixed(2)}
-      </span>
-    </div>
-  )
-}
-
-export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
-  const allTotals = [...asks, ...bids].map((e) => e.total)
-  const maxTotal = Math.max(...allTotals)
-
-  return (
-    <Card className="h-full gap-0 p-0">
+    <Card className="flex max-h-160 flex-col gap-0 p-0">
       <CardHeader className="gap-0 border-b border-muted">
         <CardTitle>Order Book</CardTitle>
       </CardHeader>
@@ -56,11 +34,33 @@ export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
         <span className="w-1/3 text-right">Total</span>
       </div>
 
-      <CardContent className="flex flex-1 flex-col p-0">
-        <div className="flex flex-col">
-          {[...asks].reverse().map((entry, i) => (
-            <OrderRow key={i} entry={entry} type="ask" maxTotal={maxTotal} />
-          ))}
+      <CardContent className="flex flex-1 flex-col overflow-hidden p-0">
+        <div className="flex max-h-64 flex-col overflow-y-auto">
+          {reversedAsks.map((entry, i) => {
+            const fillPercent = (entry.total / maxTotal) * 100
+            return (
+              <div
+                key={i}
+                className="relative flex items-center px-4 py-0.5 text-xs"
+              >
+                <div
+                  className="absolute inset-y-0 right-0 bg-danger/10"
+                  style={{ width: `${fillPercent}%` }}
+                />
+                <span className="z-10 w-1/3 tabular-nums text-danger">
+                  {entry.price.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                  })}
+                </span>
+                <span className="z-10 w-1/3 text-right tabular-nums">
+                  {entry.amount.toFixed(6)}
+                </span>
+                <span className="z-10 w-1/3 text-right tabular-nums text-muted-foreground">
+                  {entry.total.toFixed(2)}
+                </span>
+              </div>
+            )
+          })}
         </div>
 
         <div className="border-y border-muted px-4 py-2 text-center">
@@ -69,12 +69,34 @@ export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
           </span>
         </div>
 
-        <div className="flex flex-col">
-          {bids.map((entry, i) => (
-            <OrderRow key={i} entry={entry} type="bid" maxTotal={maxTotal} />
-          ))}
+        <div className="flex max-h-64 flex-col overflow-y-auto">
+          {bids.map((entry, i) => {
+            const fillPercent = (entry.total / maxTotal) * 100
+            return (
+              <div
+                key={i}
+                className="relative flex items-center px-4 py-0.5 text-xs"
+              >
+                <div
+                  className="absolute inset-y-0 right-0 bg-success/10"
+                  style={{ width: `${fillPercent}%` }}
+                />
+                <span className="z-10 w-1/3 tabular-nums text-success">
+                  {entry.price.toLocaleString('en-US', {
+                    minimumFractionDigits: 2,
+                  })}
+                </span>
+                <span className="z-10 w-1/3 text-right tabular-nums">
+                  {entry.amount.toFixed(6)}
+                </span>
+                <span className="z-10 w-1/3 text-right tabular-nums text-muted-foreground">
+                  {entry.total.toFixed(2)}
+                </span>
+              </div>
+            )
+          })}
         </div>
       </CardContent>
     </Card>
   )
-}
+})

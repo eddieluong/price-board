@@ -1,20 +1,58 @@
-import { lazy, Suspense, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
-import { OrderBook, RecentTrades, Spinner, StatCard } from '@/components'
+import { StatCard } from '@/components'
 import {
-  CANDLESTICK_DATA,
-  CURRENT_PRICE,
-  MARKET_STATS,
-  ORDER_BOOK_ASKS,
-  ORDER_BOOK_BIDS,
-  RECENT_TRADES,
-} from '@/data'
+  OrderBookContainer,
+  PriceChartContainer,
+  RecentTradesContainer,
+} from '@/containers'
+import { MARKET_STATS } from '@/data'
+import { useMarketStream } from '@/hooks'
+import { useAppDispatch } from '@/store'
+import { klineActions } from '@/store/slices'
 import type { Timeframe } from '@/types'
 
-const PriceChart = lazy(() => import('@/components/price-chart'))
+const TIMEFRAME_CONFIG: Record<Timeframe, { interval: string; limit: number }> =
+  {
+    '1H': { interval: '1m', limit: 60 },
+    '4H': { interval: '5m', limit: 48 },
+    '1D': { interval: '15m', limit: 96 },
+    '1W': { interval: '1h', limit: 168 },
+    '1M': { interval: '4h', limit: 180 },
+    '3M': { interval: '1d', limit: 90 },
+    '1Y': { interval: '1d', limit: 365 },
+  }
 
 export function TradeChartPanel() {
   const [timeframe, setTimeframe] = useState<Timeframe>('1D')
+  const dispatch = useAppDispatch()
+
+  const symbol = 'btcusdt'
+  const config = TIMEFRAME_CONFIG[timeframe]
+  const klineStream = `${symbol}@kline_${config.interval}`
+
+  console.log('TradeChartPanel config:', config)
+
+  const baseStreams = useMemo(
+    () => [`${symbol}@trade`, `${symbol}@depth`],
+    [symbol],
+  )
+  const klineStreams = useMemo(() => [klineStream], [klineStream])
+  console.log('TradeChartPanel render')
+
+  useMarketStream(baseStreams)
+  useMarketStream(klineStreams)
+
+  useEffect(() => {
+    dispatch(
+      klineActions.fetchHistory({
+        symbol: symbol.toUpperCase(),
+        interval: config.interval,
+        limit: config.limit,
+        stream: klineStream,
+      }),
+    )
+  }, [dispatch, symbol, config.interval, config.limit, klineStream])
 
   return (
     <div className="flex flex-col gap-4">
@@ -30,22 +68,17 @@ export function TradeChartPanel() {
       </div>
 
       <div className="min-h-112">
-        <Suspense fallback={<Spinner className="min-h-112" />}>
-          <PriceChart
-            data={CANDLESTICK_DATA}
-            timeframe={timeframe}
-            onTimeframeChange={setTimeframe}
-          />
-        </Suspense>
+        <PriceChartContainer
+          symbol={symbol}
+          interval={config.interval}
+          timeframe={timeframe}
+          onTimeframeChange={setTimeframe}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <OrderBook
-          asks={ORDER_BOOK_ASKS}
-          bids={ORDER_BOOK_BIDS}
-          currentPrice={CURRENT_PRICE}
-        />
-        <RecentTrades trades={RECENT_TRADES} />
+        <OrderBookContainer symbol={symbol} />
+        <RecentTradesContainer symbol={symbol} />
       </div>
     </div>
   )
