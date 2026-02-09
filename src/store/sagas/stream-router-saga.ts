@@ -47,19 +47,21 @@ export function* routeMessage(message: WsIncomingMessage) {
 
     case 'kline': {
       const raw = data as WsKlineData
-      yield put(
-        klineActions.updateKline({
-          stream,
-          candle: {
-            time: Math.floor(raw.k.t / 1000),
-            open: parseFloat(raw.k.o),
-            high: parseFloat(raw.k.h),
-            low: parseFloat(raw.k.l),
-            close: parseFloat(raw.k.c),
-          },
-          isClosed: raw.k.x,
-        }),
-      )
+      const candle = {
+        time: Math.floor(raw.k.t / 1000),
+        open: parseFloat(raw.k.o),
+        high: parseFloat(raw.k.h),
+        low: parseFloat(raw.k.l),
+        close: parseFloat(raw.k.c),
+      }
+
+      if (raw.k.x) {
+        // Candle closed → commit to history
+        yield put(klineActions.commitCandle({ stream, candle }))
+      } else {
+        // Live update → update current
+        yield put(klineActions.updateCurrent({ stream, candle }))
+      }
       break
     }
 
