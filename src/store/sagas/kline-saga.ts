@@ -23,7 +23,14 @@ function* fetchKlineHistory(
       close: parseFloat(k[4] as string),
     }))
 
-    yield put(klineActions.setKlineHistory({ stream, candles }))
+    // Sort by time ASC and deduplicate
+    const sortedCandles = candles.sort((a, b) => a.time - b.time)
+    const uniqueCandles = sortedCandles.filter(
+      (candle, index, arr) =>
+        index === 0 || candle.time !== arr[index - 1].time,
+    )
+
+    yield put(klineActions.setKlineHistory({ stream, candles: uniqueCandles }))
   } catch {
     // silently fail — chart keeps showing previous data or mock fallback
   }

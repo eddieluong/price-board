@@ -50,7 +50,16 @@ function createWebSocketChannel(url: string): EventChannel<WsIncomingMessage> {
     }
 
     return () => {
-      socket.close()
+      // Only close if not connecting (avoid closing before connection completes)
+      // readyState: 0=CONNECTING, 1=OPEN, 2=CLOSING, 3=CLOSED
+      if (socket.readyState === WebSocket.CONNECTING) {
+        // Let it connect naturally, it will be replaced by next mount
+      } else if (
+        socket.readyState === WebSocket.OPEN ||
+        socket.readyState === WebSocket.CLOSING
+      ) {
+        socket.close()
+      }
       wsInstance = null
     }
   })

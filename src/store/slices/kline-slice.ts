@@ -54,8 +54,15 @@ const klineSlice = createSlice({
 
       if (!data) return
 
-      // Push to history
-      data.candles.push(candle)
+      // Skip if last candle has same timestamp (avoid duplicates)
+      const lastCandle = data.candles[data.candles.length - 1]
+      if (lastCandle && lastCandle.time === candle.time) {
+        // Update existing candle instead of pushing duplicate
+        data.candles[data.candles.length - 1] = candle
+      } else {
+        // Push to history
+        data.candles.push(candle)
+      }
 
       // Clear current
       data.current = null
