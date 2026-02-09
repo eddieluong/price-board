@@ -19,7 +19,7 @@ interface MarketListProps {
   onToggleFavorite: (id: string) => void
 }
 
-const MarketRow = function MarketRow({
+function MarketRow({
   pair,
   isActive,
   onSelectPair,
@@ -88,12 +88,17 @@ const MarketRow = function MarketRow({
   )
 }
 
-export const MarketList = function MarketList({
-  pairs,
+export function MarketList({
+  pairs = [],
   activePairId,
   onSelectPair,
   onToggleFavorite,
 }: MarketListProps) {
+  console.log('🔄 MarketList render', {
+    pairsLength: pairs.length,
+    activePairId,
+  })
+
   return (
     <Card className="min-w-77 gap-0 overflow-hidden p-0">
       <CardHeader className="gap-0 h-13 border-b border-muted">

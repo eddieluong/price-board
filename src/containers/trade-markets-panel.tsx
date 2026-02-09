@@ -1,3 +1,5 @@
+import { useMemo } from 'react'
+
 import { MarketList } from '@/components'
 import { MARKET_PAIRS } from '@/data'
 import { useFavoritePairs } from '@/hooks'
@@ -17,10 +19,14 @@ export function TradeMarketsPanel({
 }: TradeMarketsPanelProps) {
   const { favoriteIds, toggleFavorite } = useFavoritePairs(DEFAULT_FAVORITE_IDS)
 
-  const pairs = MARKET_PAIRS.map((p) => ({
-    ...p,
-    isFavorite: favoriteIds.has(p.id),
-  }))
+  const pairs = useMemo(
+    () =>
+      MARKET_PAIRS.map((p) => ({
+        ...p,
+        isFavorite: favoriteIds.has(p.id),
+      })),
+    [favoriteIds],
+  )
 
   return (
     <MarketList

@@ -31,14 +31,11 @@ export function TradeChartPanel() {
   const config = TIMEFRAME_CONFIG[timeframe]
   const klineStream = `${symbol}@kline_${config.interval}`
 
-  console.log('TradeChartPanel config:', config)
-
   const baseStreams = useMemo(
     () => [`${symbol}@trade`, `${symbol}@depth`],
     [symbol],
   )
   const klineStreams = useMemo(() => [klineStream], [klineStream])
-  console.log('TradeChartPanel render')
 
   useMarketStream(baseStreams)
   useMarketStream(klineStreams)
