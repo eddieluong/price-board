@@ -32,6 +32,11 @@ export function OrderBook({ asks, bids, currentPrice }: OrderBookProps) {
 
       <CardContent className="flex flex-1 flex-col overflow-hidden p-0">
         <div className="flex max-h-64 flex-col overflow-y-auto">
+          {reversedAsks.length === 0 && bids.length === 0 && (
+            <div className="flex items-center justify-center py-8 text-sm text-muted-foreground">
+              No data available
+            </div>
+          )}
           {reversedAsks.map((entry, i) => {
             const fillPercent = (entry.total / maxTotal) * 100
             return (

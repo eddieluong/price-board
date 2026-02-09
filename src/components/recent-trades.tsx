@@ -20,6 +20,11 @@ export function RecentTrades({ trades }: RecentTradesProps) {
       </div>
 
       <CardContent className="flex flex-1 flex-col overflow-y-auto p-0">
+        {trades.length === 0 && (
+          <div className="flex items-center justify-center py-8 text-sm text-muted-foreground">
+            No data available
+          </div>
+        )}
         {trades.map((trade, i) => (
           <div key={i} className="flex items-center px-4 py-0.5 text-xs">
             <span
