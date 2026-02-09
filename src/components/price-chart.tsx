@@ -1,3 +1,4 @@
+import type { UTCTimestamp } from 'lightweight-charts'
 import { CandlestickSeries, ColorType, createChart } from 'lightweight-charts'
 import { TrendingUp } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -82,7 +83,7 @@ export default function PriceChart({
       })
       .setData(
         data.map((d) => ({
-          time: d.time,
+          time: d.time as UTCTimestamp,
           open: d.open,
           high: d.high,
           low: d.low,
