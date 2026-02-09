@@ -1,4 +1,4 @@
-import type { UTCTimestamp } from 'lightweight-charts'
+import type { ISeriesApi } from 'lightweight-charts'
 import { CandlestickSeries, ColorType, createChart } from 'lightweight-charts'
 import { TrendingUp } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -11,12 +11,12 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
-import { useTheme } from '@/hooks'
-import type { CandlestickData, Timeframe } from '@/types'
+import { usePriceChartData, useTheme } from '@/hooks'
+import type { Timeframe } from '@/types'
 import { cn } from '@/utils'
 
 interface PriceChartProps {
-  data: CandlestickData[]
+  stream: string
   timeframe: Timeframe
   onTimeframeChange: (tf: Timeframe) => void
 }
@@ -43,13 +43,16 @@ function applyThemeToChart(chart: ReturnType<typeof createChart>) {
 }
 
 export default function PriceChart({
-  data,
+  stream,
   timeframe,
   onTimeframeChange,
 }: PriceChartProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<ReturnType<typeof createChart> | null>(null)
+  const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
   const { theme } = useTheme()
+
+  usePriceChartData(stream, seriesRef)
 
   useEffect(() => {
     if (!containerRef.current) return
@@ -73,26 +76,16 @@ export default function PriceChart({
       timeScale: { borderVisible: false },
     })
 
-    chart
-      .addSeries(CandlestickSeries, {
-        upColor: '#22c55e',
-        downColor: '#ef4444',
-        borderVisible: false,
-        wickUpColor: '#22c55e',
-        wickDownColor: '#ef4444',
-      })
-      .setData(
-        data.map((d) => ({
-          time: d.time as UTCTimestamp,
-          open: d.open,
-          high: d.high,
-          low: d.low,
-          close: d.close,
-        })),
-      )
+    const series = chart.addSeries(CandlestickSeries, {
+      upColor: '#22c55e',
+      downColor: '#ef4444',
+      borderVisible: false,
+      wickUpColor: '#22c55e',
+      wickDownColor: '#ef4444',
+    })
 
-    chart.timeScale().fitContent()
     chartRef.current = chart
+    seriesRef.current = series
 
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -105,7 +98,7 @@ export default function PriceChart({
       resizeObserver.disconnect()
       chart.remove()
     }
-  }, [data])
+  }, [])
 
   useEffect(() => {
     if (chartRef.current) applyThemeToChart(chartRef.current)

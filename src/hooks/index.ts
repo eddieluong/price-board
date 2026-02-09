@@ -1,3 +1,5 @@
+export * from './use-buffered-updates'
 export * from './use-favorite-pairs'
 export * from './use-market-stream'
+export * from './use-price-chart-data'
 export * from './use-theme'

@@ -1,7 +1,6 @@
-import { lazy, Suspense, useMemo } from 'react'
+import { lazy, Suspense } from 'react'
 
 import { Spinner } from '@/components'
-import { useAppSelector } from '@/store'
 import type { Timeframe } from '@/types'
 
 const PriceChart = lazy(() => import('@/components/price-chart'))
@@ -20,13 +19,11 @@ export function PriceChartContainer({
   onTimeframeChange,
 }: PriceChartContainerProps) {
   const klineStream = `${symbol}@kline_${interval}`
-  const klineData = useAppSelector((state) => state.kline.data[klineStream])
-  const data = useMemo(() => klineData ?? [], [klineData])
 
   return (
     <Suspense fallback={<Spinner className="min-h-112" />}>
       <PriceChart
-        data={data}
+        stream={klineStream}
         timeframe={timeframe}
         onTimeframeChange={onTimeframeChange}
       />
