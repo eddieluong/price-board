@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 
-import { StatCard } from '@/components'
 import {
   OrderBookContainer,
   PriceChartContainer,
   RecentTradesContainer,
+  TradeStatsContainer,
 } from '@/containers'
-import { MARKET_STATS } from '@/data'
 import { useMarketStream } from '@/hooks'
 import { useAppDispatch } from '@/store'
 import { klineActions } from '@/store/slices'
@@ -32,7 +31,7 @@ export function TradeChartPanel() {
   const klineStream = `${symbol}@kline_${config.interval}`
 
   const baseStreams = useMemo(
-    () => [`${symbol}@trade`, `${symbol}@depth`],
+    () => [`${symbol}@trade`, `${symbol}@depth`, `${symbol}@miniTicker`],
     [symbol],
   )
   const klineStreams = useMemo(() => [klineStream], [klineStream])
@@ -53,16 +52,7 @@ export function TradeChartPanel() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {MARKET_STATS.map((stat) => (
-          <StatCard
-            key={stat.label}
-            label={stat.label}
-            value={stat.value}
-            change={stat.change}
-          />
-        ))}
-      </div>
+      <TradeStatsContainer symbol={symbol} />
 
       <div className="min-h-112">
         <PriceChartContainer
