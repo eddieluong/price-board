@@ -6,8 +6,9 @@ import {
   RecentTradesContainer,
   TradeStatsContainer,
 } from '@/containers'
+import { TRADING_PAIRS } from '@/data'
 import { useMarketStream } from '@/hooks'
-import { useAppDispatch } from '@/store'
+import { useAppDispatch, useAppSelector } from '@/store'
 import { klineActions } from '@/store/slices'
 import type { Timeframe } from '@/types'
 
@@ -26,7 +27,11 @@ export function TradeChartPanel() {
   const [timeframe, setTimeframe] = useState<Timeframe>('1D')
   const dispatch = useAppDispatch()
 
-  const symbol = 'btcusdt'
+  const selectedPairId = useAppSelector((state) => state.app.selectedPairId)
+  const pair =
+    TRADING_PAIRS.find((p) => p.id === selectedPairId) ?? TRADING_PAIRS[0]
+  const symbol = pair.symbol.toLowerCase()
+
   const config = TIMEFRAME_CONFIG[timeframe]
   const klineStream = `${symbol}@kline_${config.interval}`
 

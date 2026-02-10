@@ -1,16 +1,17 @@
 import { useState } from 'react'
 
 import { OrderForm } from '@/components'
-import type { MarketPair } from '@/types'
+import { TRADING_PAIRS } from '@/data'
+import { useAppSelector } from '@/store'
 
-interface TradeOrderPanelProps {
-  activePair: MarketPair
-}
+export function TradeOrderPanel() {
+  const selectedPairId = useAppSelector((state) => state.app.selectedPairId)
+  const pair =
+    TRADING_PAIRS.find((p) => p.id === selectedPairId) ?? TRADING_PAIRS[0]
 
-export function TradeOrderPanel({ activePair }: TradeOrderPanelProps) {
   const [side, setSide] = useState<'buy' | 'sell'>('sell')
   const [orderType, setOrderType] = useState<'limit' | 'market'>('limit')
-  const [price, setPrice] = useState(activePair.price.toString())
+  const [price, setPrice] = useState('0')
   const [amount, setAmount] = useState('0.085000')
   const [sliderValue, setSliderValue] = useState(17)
 
@@ -54,8 +55,8 @@ export function TradeOrderPanel({ activePair }: TradeOrderPanelProps) {
       sliderValue={sliderValue}
       balanceUsd={balanceUsd}
       balanceBtc={balanceBtc}
-      baseAsset={activePair.baseAsset}
-      quoteAsset={activePair.quoteAsset}
+      baseAsset={pair.baseAsset}
+      quoteAsset={pair.quoteAsset}
       total={total}
       onSideChange={setSide}
       onOrderTypeChange={setOrderType}

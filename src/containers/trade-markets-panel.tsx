@@ -3,20 +3,19 @@ import { useMemo } from 'react'
 import { MarketList } from '@/components'
 import { TRADING_PAIRS } from '@/data'
 import { useFavoritePairs, useMarketStream } from '@/hooks'
-import { useAppSelector } from '@/store'
+import { useAppDispatch, useAppSelector } from '@/store'
+import { appActions } from '@/store/slices'
 
 const DEFAULT_FAVORITE_IDS: string[] = []
 
-interface TradeMarketsPanelProps {
-  selectedPairId: string
-  onSelectPair: (id: string) => void
-}
-
-export function TradeMarketsPanel({
-  selectedPairId,
-  onSelectPair,
-}: TradeMarketsPanelProps) {
+export function TradeMarketsPanel() {
+  const dispatch = useAppDispatch()
+  const selectedPairId = useAppSelector((state) => state.app.selectedPairId)
   const { favoriteIds, toggleFavorite } = useFavoritePairs(DEFAULT_FAVORITE_IDS)
+
+  const handleSelectPair = (id: string) => {
+    dispatch(appActions.setSelectedPair(id))
+  }
 
   // Subscribe to ticker streams for all trading pairs
   const tickerStreams = useMemo(
@@ -51,7 +50,7 @@ export function TradeMarketsPanel({
     <MarketList
       pairs={pairs}
       activePairId={selectedPairId}
-      onSelectPair={onSelectPair}
+      onSelectPair={handleSelectPair}
       onToggleFavorite={toggleFavorite}
     />
   )
