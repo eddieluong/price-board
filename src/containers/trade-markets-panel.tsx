@@ -1,12 +1,11 @@
 import { useMemo } from 'react'
 
 import { MarketList } from '@/components'
-import { MARKET_PAIRS } from '@/data'
-import { useFavoritePairs } from '@/hooks'
+import { TRADING_PAIRS } from '@/data'
+import { useFavoritePairs, useMarketStream } from '@/hooks'
+import { useAppSelector } from '@/store'
 
-const DEFAULT_FAVORITE_IDS = MARKET_PAIRS.filter((p) => p.isFavorite).map(
-  (p) => p.id,
-)
+const DEFAULT_FAVORITE_IDS: string[] = []
 
 interface TradeMarketsPanelProps {
   selectedPairId: string
@@ -19,13 +18,33 @@ export function TradeMarketsPanel({
 }: TradeMarketsPanelProps) {
   const { favoriteIds, toggleFavorite } = useFavoritePairs(DEFAULT_FAVORITE_IDS)
 
+  // Subscribe to ticker streams for all trading pairs
+  const tickerStreams = useMemo(
+    () => TRADING_PAIRS.map((p) => `${p.symbol.toLowerCase()}@miniTicker`),
+    [],
+  )
+  useMarketStream(tickerStreams)
+
+  // Get ticker data from Redux
+  const tickerData = useAppSelector((state) => state.ticker.data)
+
+  // Build pairs list from config + real-time ticker data
   const pairs = useMemo(
     () =>
-      MARKET_PAIRS.map((p) => ({
-        ...p,
-        isFavorite: favoriteIds.has(p.id),
-      })),
-    [favoriteIds],
+      TRADING_PAIRS.map((p) => {
+        const stream = `${p.symbol.toLowerCase()}@miniTicker`
+        const ticker = tickerData[stream]
+
+        return {
+          ...p,
+          isFavorite: favoriteIds.has(p.id),
+          // Real-time data from WebSocket (or fallback to 0)
+          price: ticker?.price ?? 0,
+          change24h: ticker?.change24h ?? 0,
+          volume24h: ticker?.volume24h ?? 0,
+        }
+      }),
+    [favoriteIds, tickerData],
   )
 
   return (

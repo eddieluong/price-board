@@ -1,77 +1,54 @@
-import type { MarketPair, MarketStat } from '@/types'
+// Trading pair metadata (static config)
+// Price data comes from WebSocket real-time streams
+export interface PairConfig {
+  id: string
+  symbol: string
+  pair: string
+  baseAsset: string
+  quoteAsset: string
+}
 
-export const MARKET_PAIRS: MarketPair[] = [
+export const TRADING_PAIRS: PairConfig[] = [
   {
-    id: 'btc-usd',
-    symbol: 'BTCUSD',
-    pair: 'BTC/USD',
+    id: 'btc-usdt',
+    symbol: 'BTCUSDT',
+    pair: 'BTC/USDT',
     baseAsset: 'BTC',
-    quoteAsset: 'USD',
-    price: 65432.15,
-    change24h: 1.92,
-    volume24h: 2845100000,
-    isFavorite: false,
+    quoteAsset: 'USDT',
   },
   {
-    id: 'eth-usd',
-    symbol: 'ETHUSD',
-    pair: 'ETH/USD',
+    id: 'eth-usdt',
+    symbol: 'ETHUSDT',
+    pair: 'ETH/USDT',
     baseAsset: 'ETH',
-    quoteAsset: 'USD',
-    price: 3234.89,
-    change24h: -1.38,
-    volume24h: 1234600000,
-    isFavorite: false,
+    quoteAsset: 'USDT',
   },
   {
-    id: 'bnb-usd',
-    symbol: 'BNBUSD',
-    pair: 'BNB/USD',
+    id: 'bnb-usdt',
+    symbol: 'BNBUSDT',
+    pair: 'BNB/USDT',
     baseAsset: 'BNB',
-    quoteAsset: 'USD',
-    price: 584.32,
-    change24h: 2.18,
-    volume24h: 567900000,
-    isFavorite: false,
+    quoteAsset: 'USDT',
   },
   {
-    id: 'sol-usd',
-    symbol: 'SOLUSD',
-    pair: 'SOL/USD',
+    id: 'sol-usdt',
+    symbol: 'SOLUSDT',
+    pair: 'SOL/USDT',
     baseAsset: 'SOL',
-    quoteAsset: 'USD',
-    price: 142.67,
-    change24h: 6.13,
-    volume24h: 345700000,
-    isFavorite: true,
+    quoteAsset: 'USDT',
   },
   {
-    id: 'ada-usd',
-    symbol: 'ADAUSD',
-    pair: 'ADA/USD',
+    id: 'ada-usdt',
+    symbol: 'ADAUSDT',
+    pair: 'ADA/USDT',
     baseAsset: 'ADA',
-    quoteAsset: 'USD',
-    price: 0.52,
-    change24h: -2.3,
-    volume24h: 234600000,
-    isFavorite: false,
+    quoteAsset: 'USDT',
   },
   {
-    id: 'xrp-usd',
-    symbol: 'XRPUSD',
-    pair: 'XRP/USD',
+    id: 'xrp-usdt',
+    symbol: 'XRPUSDT',
+    pair: 'XRP/USDT',
     baseAsset: 'XRP',
-    quoteAsset: 'USD',
-    price: 0.68,
-    change24h: 3.57,
-    volume24h: 456800000,
-    isFavorite: false,
+    quoteAsset: 'USDT',
   },
-]
-
-export const MARKET_STATS: MarketStat[] = [
-  { label: 'Market Cap', value: '$1.23T', change: 2.1 },
-  { label: '24h Volume', value: '$0.46B' },
-  { label: 'Supply', value: '19.5M' },
-  { label: 'Dominance', value: '52.4%', change: 0.58 },
 ]
