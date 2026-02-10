@@ -25,6 +25,17 @@ bun dev
 - `bun run build` — Production build
 - `bun run lint` — Run ESLint
 
+## Features
+
+- Real-time data via Binance WebSocket (ticker, order book, trades, kline)
+- Dynamic ticker bar với 24h high/low/volume
+- Market list với favorite pairs và live price updates
+- Interactive price chart với multiple timeframes (1H, 4H, 1D, 1W, 1M, 3M, 1Y)
+- Order form (buy/sell, limit/market orders)
+- Global state management cho selected trading pair
+- Performance optimized: State colocation pattern, optimized Redux selectors, layout stability (tabular-nums)
+- Dark/light theme support
+
 ## Folder Structure
 
 ```
