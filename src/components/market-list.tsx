@@ -94,11 +94,6 @@ export function MarketList({
   onSelectPair,
   onToggleFavorite,
 }: MarketListProps) {
-  console.log('🔄 MarketList render', {
-    pairsLength: pairs.length,
-    activePairId,
-  })
-
   return (
     <Card className="min-w-77 gap-0 overflow-hidden p-0">
       <CardHeader className="gap-0 h-13 border-b border-muted">
