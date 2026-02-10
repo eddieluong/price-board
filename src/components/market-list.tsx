@@ -61,14 +61,14 @@ function MarketRow({
         </div>
       </TableCell>
 
-      <TableCell className="border-b border-b-muted px-1 py-3 text-right text-base">
+      <TableCell className="border-b border-b-muted px-1 py-3 text-right text-base tabular-nums">
         {formatCurrency(pair.price)}
       </TableCell>
 
       <TableCell className="rounded-r-md border-b border-b-muted px-1 py-3 text-right">
         <span
           className={cn(
-            'flex items-center justify-end gap-0.5 text-sm',
+            'flex items-center justify-end gap-0.5 text-sm tabular-nums',
             isPositive ? 'text-success' : 'text-danger',
           )}
         >
@@ -80,7 +80,7 @@ function MarketRow({
           {isPositive ? '+' : ''}
           {pair.change24h}%
         </span>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-xs text-muted-foreground tabular-nums">
           {formatVolume(pair.volume24h)}
         </span>
       </TableCell>
