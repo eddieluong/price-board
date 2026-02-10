@@ -1,6 +1,7 @@
 export * from './order-book-container'
 export * from './price-chart-container'
 export * from './recent-trades-container'
+export * from './ticker-bar-container'
 export * from './trade-chart-panel'
 export * from './trade-markets-panel'
 export * from './trade-order-panel'

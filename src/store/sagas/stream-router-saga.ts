@@ -98,6 +98,8 @@ export function* routeMessage(message: WsIncomingMessage) {
             symbol: raw.s,
             price: closePrice,
             change24h: parseFloat(change24h.toFixed(2)),
+            high24h: parseFloat(raw.h),
+            low24h: parseFloat(raw.l),
             volume24h: parseFloat(raw.q),
           },
         }),

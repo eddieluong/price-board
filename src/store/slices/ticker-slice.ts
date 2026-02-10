@@ -5,6 +5,8 @@ export interface TickerData {
   symbol: string
   price: number
   change24h: number
+  high24h: number
+  low24h: number
   volume24h: number
 }
 

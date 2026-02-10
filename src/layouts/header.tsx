@@ -1,8 +1,8 @@
 import { BarChart3, LogIn, Moon, Sun, Wallet } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
-import { TickerBar } from '@/components'
 import { Button } from '@/components/ui/button'
+import { TickerBarContainer } from '@/containers'
 import { useTheme } from '@/hooks'
 import { cn } from '@/utils'
 
@@ -66,14 +66,7 @@ export function Header() {
 
       <div className="border-t border-border" />
 
-      <TickerBar
-        symbol="XRPUSD"
-        price="$0.68"
-        change={3.57}
-        high="$0.713"
-        low="$0.645"
-        volume="$456,789,012"
-      />
+      <TickerBarContainer />
     </header>
   )
 }
