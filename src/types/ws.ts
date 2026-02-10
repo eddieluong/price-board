@@ -40,6 +40,19 @@ export interface WsDepthData {
   a: [string, string][]
 }
 
+// Raw mini ticker data from WebSocket (24hr stats)
+export interface WsMiniTickerData {
+  e: '24hrMiniTicker'
+  E: number
+  s: string
+  c: string
+  o: string
+  h: string
+  l: string
+  v: string
+  q: string
+}
+
 // Incoming message envelope
 export interface WsIncomingMessage<T = unknown> {
   stream: string
