@@ -1,6 +1,7 @@
 import { combineReducers } from '@reduxjs/toolkit'
 
 import {
+  appReducer,
   klineReducer,
   orderBookReducer,
   tickerReducer,
@@ -9,6 +10,7 @@ import {
 } from '@/store/slices'
 
 export const rootReducer = combineReducers({
+  app: appReducer,
   ws: wsReducer,
   trade: tradeReducer,
   kline: klineReducer,

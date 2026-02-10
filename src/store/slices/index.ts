@@ -1,3 +1,4 @@
+export { appActions, appReducer } from './app-slice'
 export { klineActions, klineReducer } from './kline-slice'
 export { orderBookActions, orderBookReducer } from './order-book-slice'
 export { tickerActions, tickerReducer } from './ticker-slice'
