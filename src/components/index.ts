@@ -1,3 +1,4 @@
+export * from './fps-counter'
 export * from './market-list'
 export * from './order-book'
 export * from './order-form'
