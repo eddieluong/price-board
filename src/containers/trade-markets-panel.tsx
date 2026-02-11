@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 
 import { MarketList } from '@/components'
 import { TRADING_PAIRS } from '@/data'
-import { useFavoritePairs, useMarketStream } from '@/hooks'
+import { useBufferedUpdates, useFavoritePairs, useMarketStream } from '@/hooks'
 import { useAppDispatch, useAppSelector } from '@/store'
 import { appActions } from '@/store/slices'
 
@@ -24,8 +24,9 @@ export function TradeMarketsPanel() {
   )
   useMarketStream(tickerStreams)
 
-  // Get ticker data from Redux
-  const tickerData = useAppSelector((state) => state.ticker.data)
+  // Get ticker data from Redux and buffer updates to max 60fps
+  const rawTickerData = useAppSelector((state) => state.ticker.data)
+  const tickerData = useBufferedUpdates(rawTickerData)
 
   // Build pairs list from config + real-time ticker data
   const pairs = useMemo(
